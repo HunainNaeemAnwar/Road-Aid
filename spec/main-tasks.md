@@ -75,10 +75,10 @@
 > **NEVER edit:** `core/`, `data/`, `tests/core/`.
 
 ### Feature A2-01: Contract-Compliant Mock Service (`feat/a2-mock-service`)
-- [ ] **[A2] A2-01.1** Create branch `feat/a2-mock-service` and write `spec/features/a2-01-{spec,plan,tasks}.md`
-- [ ] **[A2] A2-01.2** Write failing tests in `tests/api/mock-service.test.ts` validating `RescueService` contract compliance, Shop #1 timeout → Shop #2 cascade, `STAY_IN_VEHICLE` banner data, `mechanical_tow` fixture, and `resetDemo()` (`test(red):`)
-- [ ] **[A2] A2-01.3** Implement `api/mock-service.ts` (`feat:`)
-- [ ] **[A2] A2-01.4** Verify `npm test -- tests/api/mock-service.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
+- [x] **[A2] A2-01.1** Create branch `feat/a2-mock-service` and write `spec/features/a2-01-{spec,plan,tasks}.md`
+- [x] **[A2] A2-01.2** Write failing tests in `tests/api/mock-service.test.ts` validating `RescueService` contract compliance, Shop #1 timeout → Shop #2 cascade, `STAY_IN_VEHICLE` banner data, `mechanical_tow` fixture, and `resetDemo()` (`test(red):`)
+- [x] **[A2] A2-01.3** Implement `api/mock-service.ts` (`feat:`)
+- [x] **[A2] A2-01.4** Verify `npm test -- tests/api/mock-service.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A2-02: API Handlers & Thin Next.js Routes (`feat/a2-api-routes`)
 - [ ] **[A2] A2-02.1** Create branch `feat/a2-api-routes` and write `spec/features/a2-02-{spec,plan,tasks}.md`
