@@ -93,10 +93,10 @@
 - [x] **[A2] A2-03.4** Verify `npm test -- tests/web/familyAlert.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A2-04: Mobile-First Single Screen UI (`feat/a2-mobile-ui`)
-- [ ] **[A2] A2-04.1** Create branch `feat/a2-mobile-ui` and write `spec/features/a2-04-{spec,plan,tasks}.md`
-- [ ] **[A2] A2-04.2** Write failing UI tests in `tests/web/RescueScreen.test.tsx` covering intake + 4 quick-tap buttons, loading/fallback states, `STAY_IN_VEHICLE` safety card, locked quote display, 10s countdown, Judge Sim buttons (`Accept`, `Decline`, `Timeout`, `Mark Done`, `Reset Demo`), and `wa.me` link (`test(red):`)
-- [ ] **[A2] A2-04.3** Implement `web/components/IntakeCard.tsx`, `TriageQuoteCard.tsx`, `RiderSimCard.tsx`, `web/RescueScreen.tsx`, and `app/page.tsx` (`390px` mobile-first, centered phone frame on desktop) (`feat:`)
-- [ ] **[A2] A2-04.4** Verify `npm test -- tests/web/` + `npx tsc --noEmit` green, review, merge to `main`
+- [x] **[A2] A2-04.1** Create branch `feat/a2-mobile-ui` and write `spec/features/a2-04-{spec,plan,tasks}.md`
+- [x] **[A2] A2-04.2** Write failing UI tests in `tests/web/RescueScreen.test.tsx` covering intake + 4 quick-tap buttons, loading/fallback states, `STAY_IN_VEHICLE` safety card, locked quote display, 10s countdown, Judge Sim buttons (`Accept`, `Decline`, `Timeout`, `Mark Done`, `Reset Demo`), and `wa.me` link (`test(red):`)
+- [x] **[A2] A2-04.3** Implement `web/components/IntakeCard.tsx`, `TriageQuoteCard.tsx`, `RiderSimCard.tsx`, `web/RescueScreen.tsx`, and `app/page.tsx` (`390px` mobile-first, centered phone frame on desktop) (`feat:`)
+- [x] **[A2] A2-04.4** Verify `npm test -- tests/web/` + `npx tsc --noEmit` green, review, merge to `main`
 
 ---
 
