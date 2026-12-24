@@ -22,14 +22,19 @@
 | Frozen shared contract | `core/contracts.ts` |
 | Folder overview | `README.md` |
 
-## Mandatory Workflow (Strict 8-Step TDD)
+## Mandatory Workflow (Strict 8-Step TDD & Branch-Per-Feature Cycle)
 Every feature moves through these steps in exact order (no skipping):
-`branch → spec → plan → tasks → test(red) → feat → test(green) → review`
+`branch → spec → plan → tasks → test(red) → feat → test(green) → review → merge to main`
 
-- **Branches:** `feat/a1-<name>` (Agent 1), `feat/a2-<name>` (Agent 2), `feat/int-<name>` (Integration).
+- **Clean `main` Rule:** Never implement features directly on `main`. `main` must always remain clean, green, and runnable.
+- **Branch-Per-Feature Cycle (Strict Loop):**
+  1. Start from an updated, clean `main` and create a new dedicated feature branch (`feat/a1-<name>`, `feat/a2-<name>`, or `feat/int-<name>`).
+  2. Complete all TDD steps (`spec → plan → tasks → test(red) → feat → test(green) → review`) on that branch.
+  3. After verification passes, merge the feature branch into `main` (and delete the merged feature branch).
+  4. Repeat from the newly updated `main` for the next feature — never chain unmerged feature branches off each other.
 - **Commit prefixes:** `spec:` | `plan:` | `task:` | `test(red):` | `feat:` | `test(green):` | `review:`
 - **Parallel safety:** Run Agent 1 and Agent 2 in separate `git worktree`s (`../road-aid-a1`, `../road-aid-a2`) after Phase 0 locks `core/contracts.ts` on `main`.
-- **Verification:** Run `npx tsc --noEmit` and `npm test` before marking any task done. Keep `LLM_PROVIDER=mock` 100% green offline with zero skipped tests.
+- **Verification:** Run `npx tsc --noEmit` and `npm test` before marking any task done or merging into `main`. Keep `LLM_PROVIDER=mock` 100% green offline with zero skipped tests.
 
 ## Agent File Ownership (Zero-Conflict Boundary)
 - **`core/contracts.ts` (Frozen Day 0):** Read-only for both agents; never edit unilaterally on feature branches.
