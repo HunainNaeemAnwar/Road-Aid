@@ -104,18 +104,18 @@
 
 > **Branch:** `feat/int-wire-core` (after all `[A1]` and `[A2]` branches are merged to `main`).
 
-- [ ] **[INT] T2-1: 1-Line Service Swap**
+- [x] **[INT] T2-1: 1-Line Service Swap**
   - **Files:** `app/api/_service.ts` (or single service binding in `app/api/*`)
   - **Acceptance:** Default injected service swapped from `api/mock-service.ts` to `core/service.ts` with zero other code changes.
 
-- [ ] **[INT] T2-2: Full Automated Verification Gate**
+- [x] **[INT] T2-2: Full Automated Verification Gate**
   - **Verify:**
     - `npm test` (all `tests/core`, `tests/api`, `tests/web` pass; 0 failures, 0 `.skip`)
     - `npx tsc --noEmit` (0 errors)
     - `npm run build` (clean Next.js production build)
 
 - [ ] **[INT] T2-3: Live `npm run dev` Cross-Route & Dual-Mode Smoke Check**
-  - **Acceptance:** Run complete 60-second demo script in browser under `LLM_PROVIDER=mock` AND with live cheapest LLM key in `.env`:
+  - **Acceptance:** Run complete 60-second demo script in browser under `LLM_PROVIDER=mock` *(verified via live `next dev` cross-route smoke test)* AND with live cheapest LLM key in `.env` *(pending user `.env` key)*:
     1. Karsaz solo-night jumpstart → `HIGH` risk + `STAY_IN_VEHICLE` + locked Rs. 1,250.
     2. Shop #1 **Timeout** → live auto-cascade to Shop #2.
     3. Shop #2 **Accept** → Verified Rider Card + `[min, min+8]` ETA + 4-digit OTP + working `wa.me` Family Alert.
