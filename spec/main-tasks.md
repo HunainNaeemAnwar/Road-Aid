@@ -50,10 +50,10 @@
 - [x] **[A1] A1-03.4** Verify `npm test -- tests/core/pricing.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A1-04: 2+ Staff Weighted Cascade Dispatch (`feat/a1-cascade-dispatch`)
-- [ ] **[A1] A1-04.1** Create branch `feat/a1-cascade-dispatch` and write `spec/features/a1-04-{spec,plan,tasks}.md`
-- [ ] **[A1] A1-04.2** Write failing tests in `tests/core/dispatch.test.ts` covering `staffCount >= 2` hard filter, 3-factor scoring, honest ETA band (`[min, min+8]`), 4-digit OTP on `accept`, auto-cascade on `decline`/`timeout`, and `ESCALATED` after max 3 hops (`test(red):`)
-- [ ] **[A1] A1-04.3** Implement `core/dispatch.ts` (`feat:`)
-- [ ] **[A1] A1-04.4** Verify `npm test -- tests/core/dispatch.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
+- [x] **[A1] A1-04.1** Create branch `feat/a1-cascade-dispatch` and write `spec/features/a1-04-{spec,plan,tasks}.md`
+- [x] **[A1] A1-04.2** Write failing tests in `tests/core/dispatch.test.ts` covering `staffCount >= 2` hard filter, 3-factor scoring, honest ETA band (`[min, min+8]`), 4-digit OTP on `accept`, auto-cascade on `decline`/`timeout`, and `ESCALATED` after max 3 hops (`test(red):`)
+- [x] **[A1] A1-04.3** Implement `core/dispatch.ts` (`feat:`)
+- [x] **[A1] A1-04.4** Verify `npm test -- tests/core/dispatch.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A1-05: Env-Switchable LangChain Factory & AI Triage (`feat/a1-llm-triage`)
 - [ ] **[A1] A1-05.1** Create branch `feat/a1-llm-triage` and write `spec/features/a1-05-{spec,plan,tasks}.md`
