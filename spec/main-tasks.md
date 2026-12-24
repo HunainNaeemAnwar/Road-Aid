@@ -87,10 +87,10 @@
 - [x] **[A2] A2-02.4** Verify `npm test -- tests/api/` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A2-03: Family Safety Alert Builder (`feat/a2-family-alert`)
-- [ ] **[A2] A2-03.1** Create branch `feat/a2-family-alert` and write `spec/features/a2-03-{spec,plan,tasks}.md`
-- [ ] **[A2] A2-03.2** Write failing tests in `tests/web/familyAlert.test.ts` verifying encoded `https://wa.me/?text=...` output with landmark, shop, rider, ETA band, and 4-digit OTP (`test(red):`)
-- [ ] **[A2] A2-03.3** Implement `web/familyAlert.ts` (`feat:`)
-- [ ] **[A2] A2-03.4** Verify `npm test -- tests/web/familyAlert.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
+- [x] **[A2] A2-03.1** Create branch `feat/a2-family-alert` and write `spec/features/a2-03-{spec,plan,tasks}.md`
+- [x] **[A2] A2-03.2** Write failing tests in `tests/web/familyAlert.test.ts` verifying encoded `https://wa.me/?text=...` output with landmark, shop, rider, ETA band, and 4-digit OTP (`test(red):`)
+- [x] **[A2] A2-03.3** Implement `web/familyAlert.ts` (`feat:`)
+- [x] **[A2] A2-03.4** Verify `npm test -- tests/web/familyAlert.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A2-04: Mobile-First Single Screen UI (`feat/a2-mobile-ui`)
 - [ ] **[A2] A2-04.1** Create branch `feat/a2-mobile-ui` and write `spec/features/a2-04-{spec,plan,tasks}.md`
