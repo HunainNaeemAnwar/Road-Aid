@@ -1,0 +1,37 @@
+[
+  {
+    "id": "lm-karsaz",
+    "name": "Karsaz Flyover, Shahrah-e-Faisal",
+    "corridor": "Shahrah-e-Faisal",
+    "lat": 24.8725,
+    "lng": 67.0815
+  },
+  {
+    "id": "lm-nursery",
+    "name": "Nursery Flyover, Shahrah-e-Faisal",
+    "corridor": "Shahrah-e-Faisal",
+    "lat": 24.8615,
+    "lng": 67.0645
+  },
+  {
+    "id": "lm-clifton",
+    "name": "Teen Talwar, Clifton",
+    "corridor": "Clifton",
+    "lat": 24.831,
+    "lng": 67.0338
+  },
+  {
+    "id": "lm-nipa",
+    "name": "NIPA Chowrangi, University Road",
+    "corridor": "University Road",
+    "lat": 24.918,
+    "lng": 67.097
+  },
+  {
+    "id": "lm-drigh",
+    "name": "Drigh Road Underpass, Shahrah-e-Faisal",
+    "corridor": "Shahrah-e-Faisal",
+    "lat": 24.8812,
+    "lng": 67.1155
+  }
+]

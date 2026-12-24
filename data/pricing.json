@@ -1,0 +1,54 @@
+{
+  "freeRadiusKm": 3,
+  "extraKmRatePkr": 50,
+  "skus": {
+    "bike.puncture": {
+      "serviceFee": 250,
+      "calloutFee": 250,
+      "safetyFee": 200,
+      "totalPkr": 700,
+      "shopPayoutPkr": 500,
+      "platformFeePkr": 200
+    },
+    "bike.safe_spot_push": {
+      "serviceFee": 300,
+      "calloutFee": 250,
+      "safetyFee": 150,
+      "totalPkr": 700,
+      "shopPayoutPkr": 550,
+      "platformFeePkr": 150
+    },
+    "car.safe_spot_push": {
+      "serviceFee": 450,
+      "calloutFee": 250,
+      "safetyFee": 200,
+      "totalPkr": 900,
+      "shopPayoutPkr": 700,
+      "platformFeePkr": 200
+    },
+    "car.puncture": {
+      "serviceFee": 600,
+      "calloutFee": 400,
+      "safetyFee": 250,
+      "totalPkr": 1250,
+      "shopPayoutPkr": 1000,
+      "platformFeePkr": 250
+    },
+    "car.battery_jumpstart": {
+      "serviceFee": 600,
+      "calloutFee": 400,
+      "safetyFee": 250,
+      "totalPkr": 1250,
+      "shopPayoutPkr": 1000,
+      "platformFeePkr": 250
+    },
+    "car.mechanical_tow": {
+      "serviceFee": 600,
+      "calloutFee": 0,
+      "safetyFee": 0,
+      "totalPkr": 600,
+      "shopPayoutPkr": 500,
+      "platformFeePkr": 100
+    }
+  }
+}

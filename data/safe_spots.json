@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ss-pso-karsaz",
+    "name": "PSO Station Karsaz (Lit 24/7)",
+    "type": "petrol_pump",
+    "corridor": "Shahrah-e-Faisal",
+    "lat": 24.8748,
+    "lng": 67.084,
+    "lit24x7": true
+  },
+  {
+    "id": "ss-shell-nursery",
+    "name": "Shell Nursery Pump (Lit 24/7)",
+    "type": "petrol_pump",
+    "corridor": "Shahrah-e-Faisal",
+    "lat": 24.8618,
+    "lng": 67.0648,
+    "lit24x7": true
+  },
+  {
+    "id": "ss-rangers-clifton",
+    "name": "Rangers Checkpost Teen Talwar",
+    "type": "police_checkpost",
+    "corridor": "Clifton",
+    "lat": 24.8325,
+    "lng": 67.0355,
+    "lit24x7": true
+  },
+  {
+    "id": "ss-total-nipa",
+    "name": "Total Parco NIPA Pump (Lit 24/7)",
+    "type": "petrol_pump",
+    "corridor": "University Road",
+    "lat": 24.9196,
+    "lng": 67.0985,
+    "lit24x7": true
+  },
+  {
+    "id": "ss-akuh",
+    "name": "Aga Khan Hospital Gate 1",
+    "type": "hospital",
+    "corridor": "Stadium Road",
+    "lat": 24.892,
+    "lng": 67.0745,
+    "lit24x7": true
+  },
+  {
+    "id": "ss-hbl-drigh",
+    "name": "HBL ATM Vestibule Drigh Road",
+    "type": "atm_vestibule",
+    "corridor": "Shahrah-e-Faisal",
+    "lat": 24.8825,
+    "lng": 67.117,
+    "lit24x7": true
+  }
+]
