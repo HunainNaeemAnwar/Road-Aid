@@ -81,10 +81,10 @@
 - [x] **[A2] A2-01.4** Verify `npm test -- tests/api/mock-service.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A2-02: API Handlers & Thin Next.js Routes (`feat/a2-api-routes`)
-- [ ] **[A2] A2-02.1** Create branch `feat/a2-api-routes` and write `spec/features/a2-02-{spec,plan,tasks}.md`
-- [ ] **[A2] A2-02.2** Write failing handler tests in `tests/api/handlers.test.ts` covering all 6 routes (`triage`, `dispatch/next`, `dispatch/respond`, `job/complete`, `job/[id]`, `demo/reset`) + Zod `400`/`404`/`409` error paths (`test(red):`)
-- [ ] **[A2] A2-02.3** Implement `api/handlers.ts` (`createHandlers(service)`) + thin Next.js wrappers in `app/api/**` wired to `api/mock-service.ts` (`feat:`)
-- [ ] **[A2] A2-02.4** Verify `npm test -- tests/api/` + `npx tsc --noEmit` green, review, merge to `main`
+- [x] **[A2] A2-02.1** Create branch `feat/a2-api-routes` and write `spec/features/a2-02-{spec,plan,tasks}.md`
+- [x] **[A2] A2-02.2** Write failing handler tests in `tests/api/handlers.test.ts` covering all 6 routes (`triage`, `dispatch/next`, `dispatch/respond`, `job/complete`, `job/[id]`, `demo/reset`) + Zod `400`/`404`/`409` error paths (`test(red):`)
+- [x] **[A2] A2-02.3** Implement `api/handlers.ts` (`createHandlers(service)`) + thin Next.js wrappers in `app/api/**` wired to `api/mock-service.ts` (`feat:`)
+- [x] **[A2] A2-02.4** Verify `npm test -- tests/api/` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A2-03: Family Safety Alert Builder (`feat/a2-family-alert`)
 - [ ] **[A2] A2-03.1** Create branch `feat/a2-family-alert` and write `spec/features/a2-03-{spec,plan,tasks}.md`
