@@ -44,10 +44,10 @@
 - [x] **[A1] A1-02.4** Verify `npm test -- tests/core/state.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A1-03: Deterministic Pricing & Smart Safety Rule (`feat/a1-pricing-safety`)
-- [ ] **[A1] A1-03.1** Create branch `feat/a1-pricing-safety` and write `spec/features/a1-03-{spec,plan,tasks}.md`
-- [ ] **[A1] A1-03.2** Write failing tests in `tests/core/pricing.test.ts` covering all 6 SKUs (`bike.puncture` 700, `bike.safe_spot_push` 700, `car.safe_spot_push` 900, `car.puncture` 1250, `car.battery_jumpstart` 1250, `car.mechanical_tow` 600), `+Rs. 50/km` beyond 3 km, and Smart Safety (`HIGH` + `>=100m` → `STAY_IN_VEHICLE`; `<100m` or low-risk → `MOVE_TO_SAFE_SPOT`) (`test(red):`)
-- [ ] **[A1] A1-03.3** Implement `core/pricing.ts` reading `data/pricing.json` and `data/safe_spots.json` (`feat:`)
-- [ ] **[A1] A1-03.4** Verify `npm test -- tests/core/pricing.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
+- [x] **[A1] A1-03.1** Create branch `feat/a1-pricing-safety` and write `spec/features/a1-03-{spec,plan,tasks}.md`
+- [x] **[A1] A1-03.2** Write failing tests in `tests/core/pricing.test.ts` covering all 6 SKUs (`bike.puncture` 700, `bike.safe_spot_push` 700, `car.safe_spot_push` 900, `car.puncture` 1250, `car.battery_jumpstart` 1250, `car.mechanical_tow` 600), `+Rs. 50/km` beyond 3 km, and Smart Safety (`HIGH` + `>=100m` → `STAY_IN_VEHICLE`; `<100m` or low-risk → `MOVE_TO_SAFE_SPOT`) (`test(red):`)
+- [x] **[A1] A1-03.3** Implement `core/pricing.ts` reading `data/pricing.json` and `data/safe_spots.json` (`feat:`)
+- [x] **[A1] A1-03.4** Verify `npm test -- tests/core/pricing.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A1-04: 2+ Staff Weighted Cascade Dispatch (`feat/a1-cascade-dispatch`)
 - [ ] **[A1] A1-04.1** Create branch `feat/a1-cascade-dispatch` and write `spec/features/a1-04-{spec,plan,tasks}.md`
