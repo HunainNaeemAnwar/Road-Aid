@@ -38,10 +38,10 @@
 - [x] **[A1] A1-01.4** Verify `npm test -- tests/core/data.test.ts` + `npx tsc --noEmit` green, complete review checklist, merge to `main` (`test(green):`, `review:`)
 
 ### Feature A1-02: State Machine & `globalThis` Store (`feat/a1-state-store`)
-- [ ] **[A1] A1-02.1** Create branch `feat/a1-state-store` and write `spec/features/a1-02-{spec,plan,tasks}.md`
-- [ ] **[A1] A1-02.2** Write failing tests in `tests/core/state.test.ts` covering legal transitions, illegal-jump rejection, append-only `events[]`, `resetDemo()`, and `globalThis.__roadaidStore` persistence (`test(red):`)
-- [ ] **[A1] A1-02.3** Implement `core/state.ts` using `globalThis.__roadaidStore` singleton `Map` (`feat:`)
-- [ ] **[A1] A1-02.4** Verify `npm test -- tests/core/state.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
+- [x] **[A1] A1-02.1** Create branch `feat/a1-state-store` and write `spec/features/a1-02-{spec,plan,tasks}.md`
+- [x] **[A1] A1-02.2** Write failing tests in `tests/core/state.test.ts` covering legal transitions, illegal-jump rejection, append-only `events[]`, `resetDemo()`, and `globalThis.__roadaidStore` persistence (`test(red):`)
+- [x] **[A1] A1-02.3** Implement `core/state.ts` using `globalThis.__roadaidStore` singleton `Map` (`feat:`)
+- [x] **[A1] A1-02.4** Verify `npm test -- tests/core/state.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A1-03: Deterministic Pricing & Smart Safety Rule (`feat/a1-pricing-safety`)
 - [ ] **[A1] A1-03.1** Create branch `feat/a1-pricing-safety` and write `spec/features/a1-03-{spec,plan,tasks}.md`
