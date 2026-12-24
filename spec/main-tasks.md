@@ -62,10 +62,10 @@
 - [x] **[A1] A1-05.4** Verify `npm test -- tests/core/triage.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A1-06: Real `RescueService` Wiring (`feat/a1-service-wiring`)
-- [ ] **[A1] A1-06.1** Create branch `feat/a1-service-wiring` and write `spec/features/a1-06-{spec,plan,tasks}.md`
-- [ ] **[A1] A1-06.2** Write failing end-to-end core flow tests in `tests/core/service.test.ts` (Karsaz Jumpstart + Timeout Cascade + Accept + Complete + Reset + `mechanical_tow` path) (`test(red):`)
-- [ ] **[A1] A1-06.3** Implement `core/service.ts` conforming strictly to `RescueService` (`feat:`)
-- [ ] **[A1] A1-06.4** Verify `npm test -- tests/core/` + `npx tsc --noEmit` 100% green under `LLM_PROVIDER=mock`, review, merge to `main`
+- [x] **[A1] A1-06.1** Create branch `feat/a1-service-wiring` and write `spec/features/a1-06-{spec,plan,tasks}.md`
+- [x] **[A1] A1-06.2** Write failing end-to-end core flow tests in `tests/core/service.test.ts` (Karsaz Jumpstart + Timeout Cascade + Accept + Complete + Reset + `mechanical_tow` path) (`test(red):`)
+- [x] **[A1] A1-06.3** Implement `core/service.ts` conforming strictly to `RescueService` (`feat:`)
+- [x] **[A1] A1-06.4** Verify `npm test -- tests/core/` + `npx tsc --noEmit` 100% green under `LLM_PROVIDER=mock`, review, merge to `main`
 
 ---
 
