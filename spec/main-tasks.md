@@ -56,10 +56,10 @@
 - [x] **[A1] A1-04.4** Verify `npm test -- tests/core/dispatch.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A1-05: Env-Switchable LangChain Factory & AI Triage (`feat/a1-llm-triage`)
-- [ ] **[A1] A1-05.1** Create branch `feat/a1-llm-triage` and write `spec/features/a1-05-{spec,plan,tasks}.md`
-- [ ] **[A1] A1-05.2** Write failing tests in `tests/core/triage.test.ts` covering `LLM_PROVIDER=mock`, Roman Urdu panic parsing, `mechanical_tow` major-fault catch (bright lights + cranking / overheating / fuel pump), Zod validation, and `>4000ms` timeout returning `fallbackUsed: true` (`test(red):`)
-- [ ] **[A1] A1-05.3** Implement `core/llm.ts` (sole file importing LangChain providers) and `core/triage.ts` (`feat:`)
-- [ ] **[A1] A1-05.4** Verify `npm test -- tests/core/triage.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
+- [x] **[A1] A1-05.1** Create branch `feat/a1-llm-triage` and write `spec/features/a1-05-{spec,plan,tasks}.md`
+- [x] **[A1] A1-05.2** Write failing tests in `tests/core/triage.test.ts` covering `LLM_PROVIDER=mock`, Roman Urdu panic parsing, `mechanical_tow` major-fault catch (bright lights + cranking / overheating / fuel pump), Zod validation, and `>4000ms` timeout returning `fallbackUsed: true` (`test(red):`)
+- [x] **[A1] A1-05.3** Implement `core/llm.ts` (sole file importing LangChain providers) and `core/triage.ts` (`feat:`)
+- [x] **[A1] A1-05.4** Verify `npm test -- tests/core/triage.test.ts` + `npx tsc --noEmit` green, review, merge to `main`
 
 ### Feature A1-06: Real `RescueService` Wiring (`feat/a1-service-wiring`)
 - [ ] **[A1] A1-06.1** Create branch `feat/a1-service-wiring` and write `spec/features/a1-06-{spec,plan,tasks}.md`
