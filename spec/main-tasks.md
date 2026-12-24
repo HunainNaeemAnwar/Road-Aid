@@ -32,10 +32,10 @@
 > **NEVER edit:** `api/`, `web/`, `app/`, `tests/api/`, `tests/web/`.
 
 ### Feature A1-01: Seed Data (`feat/a1-seed-data`)
-- [ ] **[A1] A1-01.1** Create branch `feat/a1-seed-data` and write `spec/features/a1-01-{spec,plan,tasks}.md` (`spec:`, `plan:`, `task:`)
-- [ ] **[A1] A1-01.2** Write failing Vitest schema & seed validation tests in `tests/core/data.test.ts` (`test(red):`)
-- [ ] **[A1] A1-01.3** Create `data/shops.json` (6–8 Karachi shops: 2+ staff, deterministic Karsaz #1 winner, >=1 `mechanical_tow` shop, + 1 single-staff shop for filter test), `data/safe_spots.json` (6 lit 24/7 pumps/posts), `data/landmarks.json` (5 corridor presets), and synced 6-SKU `data/pricing.json` (`feat:`)
-- [ ] **[A1] A1-01.4** Verify `npm test -- tests/core/data.test.ts` + `npx tsc --noEmit` green, complete review checklist, merge to `main` (`test(green):`, `review:`)
+- [x] **[A1] A1-01.1** Create branch `feat/a1-seed-data` and write `spec/features/a1-01-{spec,plan,tasks}.md` (`spec:`, `plan:`, `task:`)
+- [x] **[A1] A1-01.2** Write failing Vitest schema & seed validation tests in `tests/core/data.test.ts` (`test(red):`)
+- [x] **[A1] A1-01.3** Create `data/shops.json` (6–8 Karachi shops: 2+ staff, deterministic Karsaz #1 winner, >=1 `mechanical_tow` shop, + 1 single-staff shop for filter test), `data/safe_spots.json` (6 lit 24/7 pumps/posts), `data/landmarks.json` (5 corridor presets), and synced 6-SKU `data/pricing.json` (`feat:`)
+- [x] **[A1] A1-01.4** Verify `npm test -- tests/core/data.test.ts` + `npx tsc --noEmit` green, complete review checklist, merge to `main` (`test(green):`, `review:`)
 
 ### Feature A1-02: State Machine & `globalThis` Store (`feat/a1-state-store`)
 - [ ] **[A1] A1-02.1** Create branch `feat/a1-state-store` and write `spec/features/a1-02-{spec,plan,tasks}.md`
