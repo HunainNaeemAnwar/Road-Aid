@@ -1,0 +1,22 @@
+{
+  "scanned": "2026-12-25",
+  "scope": "app",
+  "genre": "modern-minimal",
+  "findings": {
+    "fonts": "Browser default sans/mono (app/layout.tsx:12; no next/font or custom font face yet)",
+    "palette": "Hardcoded Tailwind slate-950/slate-900/amber-500 classes (app/layout.tsx:12, web/RescueScreen.tsx:168-183); app/globals.css:1 only imports tailwindcss",
+    "motion": "CSS transitions only (no motion library in package.json)",
+    "spacing": "Tailwind v4 default scale (package.json:27), 390px single-column shell (web/RescueScreen.tsx:167)",
+    "framework": "Next.js 16.5.3 App Router + React 19 + Tailwind CSS v4 (package.json:14-16,27)"
+  },
+  "preserve": [
+    "All 6 /api/* route bindings and coreRescueService wiring",
+    "All form controls, test selectors, landmark presets, 4 quick-tap actions, Judge Sim buttons, 10s countdown, and wa.me Family Alert link",
+    "390px mobile-first single-screen utility layout and AGENTS.md constraints"
+  ],
+  "introduce": [
+    "Hallmark app-scope design system (app/tokens.css, app/base.css, semantic :root palette & typography tokens)",
+    "Expressive, domain-fit Karachi roadside rescue visual craft (earned typography, crisp contrast, all 8 interactive states, zero tracked-caps/em-dash tells)",
+    "Hallmark sweep + static sloplint --kept verification (and render tier if puppeteer-core is installed)"
+  ]
+}

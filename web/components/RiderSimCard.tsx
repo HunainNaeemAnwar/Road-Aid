@@ -1,6 +1,15 @@
 'use client';
 
-import type { DispatchAction, RescueJob } from '@/core/contracts';
+import type { DispatchAction, JobState, RescueJob } from '@/core/contracts';
+
+const STATE_LABELS: Record<JobState, string> = {
+  NEW: 'New',
+  TRIAGED: 'Triaged',
+  OFFERED: 'Offered',
+  ACCEPTED: 'Accepted',
+  DONE: 'Rescue completed',
+  ESCALATED: 'Escalated',
+};
 
 interface RiderSimCardProps {
   job: RescueJob;
@@ -27,90 +36,95 @@ export function RiderSimCard({
     ? `${dispatch.etaBandMin[0]}-${dispatch.etaBandMin[1]} min`
     : 'Pending';
 
+  const statusText =
+    state === 'OFFERED'
+      ? `Offered • ${String(countdownSec).padStart(2, '0')}s`
+      : STATE_LABELS[state];
+
+  const statusTone =
+    state === 'OFFERED'
+      ? 'bg-accent text-accent-ink'
+      : state === 'ACCEPTED' || state === 'DONE'
+        ? 'bg-ink text-paper-3'
+        : 'bg-accent-2 text-ink border border-ink';
+
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-lg">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-          3. Verified Rider & Cascade Sim
+    <section className="ra-surface" aria-labelledby="dispatch-heading">
+      <div className="flex items-center justify-between gap-2 border-b-2 border-ink pb-3">
+        <h2 id="dispatch-heading" className="font-extrabold text-ink">
+          Verified rider dispatch
         </h2>
         <span
-          className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
-            state === 'OFFERED'
-              ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40'
-              : state === 'ACCEPTED'
-                ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
-                : state === 'DONE'
-                  ? 'bg-cyan-500/20 text-cyan-300 ring-1 ring-cyan-500/40'
-                  : 'bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/40'
-          }`}
+          role="status"
+          className={`num px-2 py-1 text-xs font-extrabold ${statusTone}`}
         >
-          {state === 'OFFERED'
-            ? `OFFERED • ${String(countdownSec).padStart(2, '0')}s`
-            : state === 'DONE'
-              ? 'Rescue Completed'
-              : state}
+          {statusText}
         </span>
       </div>
 
       {state === 'ESCALATED' && (
-        <div className="mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
-          <div className="font-bold">Manual Ops Escalation Triggered</div>
-          <p className="mt-1">
+        <div role="alert" className="ra-plate--amber mt-3">
+          <div className="text-sm font-extrabold">
+            Manual ops escalation triggered
+          </div>
+          <p className="mt-1 text-xs leading-relaxed">
             All {dispatch.hopCount} partner hops declined or timed out. Road-Aid
-            Karachi Ops is dispatching a standby recovery team.
+            Karachi Ops is assigning a standby recovery unit.
           </p>
         </div>
       )}
 
       {shop && (
-        <div className="mt-3 rounded-xl border border-slate-800 bg-slate-950 p-3">
+        <div className="mt-3">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-base font-extrabold leading-snug text-ink">
                 {shop.shopName}
               </div>
-              <div className="mt-0.5 text-xs text-slate-300">
-                Rider: <span className="font-medium">{shop.riderName}</span> •
-                Hop #{dispatch.hopCount}
+              <div className="mt-1 text-xs text-ink-2">
+                Rider: <span className="font-medium text-ink">{shop.riderName}</span>
+                {', '}Hop {dispatch.hopCount}
               </div>
             </div>
             {shop.verifiedBadge && (
-              <span className="shrink-0 rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30">
-                Verified {shop.staffCount}+ Staff
+              <span className="shrink-0 border border-ink bg-paper-2 px-2 py-1 text-xs font-extrabold text-ink">
+                Verified {shop.staffCount}+ staff
               </span>
             )}
           </div>
 
-          <div className="mt-2.5 grid grid-cols-3 gap-2 text-center text-xs">
-            <div className="rounded-lg bg-slate-900 p-2">
-              <div className="text-[10px] text-slate-400">Honest ETA</div>
-              <div className="font-semibold text-amber-300">{etaText}</div>
+          <dl className="mt-3 grid grid-cols-3 border-y-2 border-ink">
+            <div className="py-2 pr-2">
+              <dt className="text-xs text-muted">Honest ETA</dt>
+              <dd className="num mt-1 text-sm font-extrabold text-ink">
+                {etaText}
+              </dd>
             </div>
-            <div className="rounded-lg bg-slate-900 p-2">
-              <div className="text-[10px] text-slate-400">Distance</div>
-              <div className="font-semibold text-slate-100">
+            <div className="border-l border-rule px-2 py-2">
+              <dt className="text-xs text-muted">Distance</dt>
+              <dd className="num mt-1 text-sm font-extrabold text-ink">
                 {shop.distanceKm} km
-              </div>
+              </dd>
             </div>
-            <div className="rounded-lg bg-slate-900 p-2">
-              <div className="text-[10px] text-slate-400">Rating</div>
-              <div className="font-semibold text-slate-100">
-                ★ {shop.rating.toFixed(1)}
-              </div>
+            <div className="border-l border-rule py-2 pl-2">
+              <dt className="text-xs text-muted">Rating</dt>
+              <dd className="num mt-1 text-sm font-extrabold text-ink">
+                {shop.rating.toFixed(1)} / 5
+              </dd>
             </div>
-          </div>
+          </dl>
 
           {dispatch.otp && (
-            <div className="mt-3 flex items-center justify-between rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5">
+            <div className="ra-plate mt-3 flex items-center justify-between gap-3">
               <div>
-                <div className="text-[11px] font-medium text-emerald-200">
-                  4-Digit Arrival OTP
+                <div className="text-xs font-extrabold text-paper-3">
+                  4-digit arrival OTP
                 </div>
-                <div className="text-[10px] text-emerald-300/80">
-                  Share only when rider reaches you
+                <div className="mt-1 text-xs text-paper-2">
+                  Share only when the rider reaches you
                 </div>
               </div>
-              <div className="font-mono text-2xl font-extrabold tracking-widest text-emerald-300">
+              <div className="ra-figure-amber text-2xl leading-none">
                 {dispatch.otp}
               </div>
             </div>
@@ -119,32 +133,38 @@ export function RiderSimCard({
       )}
 
       {state === 'OFFERED' && (
-        <div className="mt-3">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
-            Judge Shop Simulator (Auto-Cascade on Decline/Timeout)
-          </div>
-          <div className="mt-1.5 grid grid-cols-3 gap-2">
+        <div className="mt-4 border-t border-rule pt-3">
+          <p className="text-xs font-medium text-muted">
+            Judge shop simulator (auto-cascades on decline or timeout)
+          </p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
             <button
               type="button"
               disabled={loading}
+              aria-disabled={loading}
+              aria-busy={loading}
               onClick={() => onRespond('accept')}
-              className="rounded-xl bg-emerald-500 px-3 py-2 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+              className="ra-btn ra-btn--accent-outline px-2"
             >
               Accept
             </button>
             <button
               type="button"
               disabled={loading}
+              aria-disabled={loading}
+              aria-busy={loading}
               onClick={() => onRespond('decline')}
-              className="rounded-xl border border-rose-500/50 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25 disabled:opacity-50"
+              className="ra-btn px-2"
             >
               Decline
             </button>
             <button
               type="button"
               disabled={loading}
+              aria-disabled={loading}
+              aria-busy={loading}
               onClick={() => onRespond('timeout')}
-              className="rounded-xl border border-amber-500/50 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25 disabled:opacity-50"
+              className="ra-btn px-2"
             >
               Timeout
             </button>
@@ -153,24 +173,21 @@ export function RiderSimCard({
       )}
 
       {(state === 'ACCEPTED' || state === 'DONE') && (
-        <div className="mt-3 space-y-2">
-          <a
-            href={familyAlertUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500"
-          >
-            Share Family Safety Alert (WhatsApp)
+        <div className="mt-4 space-y-2 border-t border-rule pt-3">
+          <a href={familyAlertUrl} target="_blank" rel="noopener noreferrer" aria-label="Share Family Safety Alert (WhatsApp)" className="ra-btn ra-btn--primary w-full whitespace-nowrap text-xs">
+            Share Family Safety Alert
           </a>
 
           {state === 'ACCEPTED' && (
             <button
               type="button"
               disabled={loading}
+              aria-disabled={loading}
+              aria-busy={loading}
               onClick={onComplete}
-              className="w-full rounded-xl border border-cyan-500/50 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-50"
+              className="ra-btn w-full"
             >
-              Mark Done
+              Mark done
             </button>
           )}
         </div>

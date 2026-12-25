@@ -161,56 +161,68 @@ export default function RescueScreen() {
   };
 
   const landmarkLabel =
-    KARACHI_LANDMARKS.find((lm) => lm.id === (job?.input.landmarkId ?? landmarkId))
-      ?.name ?? landmarkId;
+    KARACHI_LANDMARKS.find(
+      (lm) => lm.id === (job?.input.landmarkId ?? landmarkId)
+    )?.name ?? landmarkId;
   const familyAlertUrl = job ? buildFamilyAlertUrl(job, landmarkLabel) : '#';
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[390px] flex-col gap-3 px-3 py-5">
-      <header className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/95 px-4 py-3 shadow-lg">
-        <div>
-          <h1 className="text-base font-extrabold tracking-tight text-white">
+    <main className={`ra-shell ${job ? 'ra-shell--active' : ''}`}>
+      <header className="ra-header ra-span-full">
+        <div className="min-w-0">
+          <h1 className="text-lg font-extrabold leading-tight text-paper-3">
             Road-Aid KHI
           </h1>
-          <p className="text-[11px] text-slate-400">
-            Zero-App Karachi Roadside Rescue
-          </p>
+          <p className="text-xs text-paper-2">Karachi roadside dispatch</p>
         </div>
         <button
           type="button"
           disabled={loading}
+          aria-disabled={loading}
+          aria-busy={loading}
           onClick={handleResetDemo}
-          className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-400 hover:text-amber-300 disabled:opacity-50"
+          className="ra-btn ra-btn--ink-invert shrink-0 text-xs"
         >
-          Reset Demo
+          Reset demo
         </button>
       </header>
 
-      <IntakeCard
-        text={text}
-        landmarkId={landmarkId}
-        vehicle={vehicle}
-        loading={loading}
-        disabled={Boolean(job)}
-        fallbackUsed={fallbackUsed}
-        error={error}
-        onTextChange={setText}
-        onLandmarkChange={setLandmarkId}
-        onVehicleChange={setVehicle}
-        onSubmitText={() =>
-          runTriageRequest({
-            landmarkId,
-            text: text.trim(),
-          })
-        }
-        onQuickTap={(service) =>
-          runTriageRequest({
-            landmarkId,
-            ...(text.trim() ? { text: text.trim() } : {}),
-            quickTap: { vehicle, service },
-          })
-        }
-      />
+      {error && (
+        <div
+          role="alert"
+          className="ra-span-full border-2 border-error bg-paper-3 p-3 text-xs font-extrabold text-error"
+        >
+          {error}
+        </div>
+      )}
+
+      <div className={job ? 'ra-span-full' : ''}>
+        <IntakeCard
+          text={text}
+          landmarkId={landmarkId}
+          vehicle={vehicle}
+          loading={loading}
+          collapsed={Boolean(job)}
+          fallbackUsed={fallbackUsed}
+          hasError={Boolean(error)}
+          onTextChange={setText}
+          onLandmarkChange={setLandmarkId}
+          onVehicleChange={setVehicle}
+          onSubmitText={() =>
+            runTriageRequest({
+              landmarkId,
+              text: text.trim(),
+            })
+          }
+          onQuickTap={(service) =>
+            runTriageRequest({
+              landmarkId,
+              ...(text.trim() ? { text: text.trim() } : {}),
+              quickTap: { vehicle, service },
+            })
+          }
+        />
+      </div>
 
       {job && (
         <TriageQuoteCard

@@ -1,12 +1,18 @@
 'use client';
 
-import type { RescueJob, ServiceType } from '@/core/contracts';
+import type { RescueJob, RiskLevel, ServiceType } from '@/core/contracts';
 
 const SERVICE_LABELS: Record<ServiceType, string> = {
-  puncture: 'Tyre Puncture Fix',
-  battery_jumpstart: 'Battery Jumpstart',
-  safe_spot_push: 'Safe-Spot Push Assist',
-  mechanical_tow: 'Senior Mechanic / Tow Visit',
+  puncture: 'Tyre puncture fix',
+  battery_jumpstart: 'Battery jumpstart',
+  safe_spot_push: 'Safe-Spot push assist',
+  mechanical_tow: 'Senior mechanic / tow visit',
+};
+
+const RISK_LABELS: Record<RiskLevel, string> = {
+  HIGH: 'High risk',
+  MEDIUM: 'Medium risk',
+  LOW: 'Low risk',
 };
 
 interface TriageQuoteCardProps {
@@ -28,106 +34,132 @@ export function TriageQuoteCard({
     `Rs. ${amount.toLocaleString('en-PK')}`;
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-lg">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-          2. Smart Safety & Fixed Price
+    <section className="ra-surface" aria-labelledby="safety-quote-heading">
+      <div className="flex items-center justify-between gap-2 border-b-2 border-ink pb-3">
+        <h2 id="safety-quote-heading" className="font-extrabold text-ink">
+          Smart safety and fixed quote
         </h2>
         <span
-          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+          className={`border border-ink px-2 py-1 text-xs font-extrabold ${
             triage.riskLevel === 'HIGH'
-              ? 'bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/40'
+              ? 'bg-accent-2 text-ink'
               : triage.riskLevel === 'MEDIUM'
-                ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40'
-                : 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
+                ? 'bg-ink text-accent-2'
+                : 'bg-paper-2 text-ink'
           }`}
         >
-          {triage.riskLevel} RISK
+          {RISK_LABELS[triage.riskLevel]}
         </span>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
-        <span className="rounded-lg bg-slate-800 px-2.5 py-1 font-medium capitalize text-slate-200">
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+        <span className="border border-ink bg-paper-2 px-2 py-1 font-medium capitalize text-ink">
           {triage.vehicle}
         </span>
-        <span className="rounded-lg bg-slate-800 px-2.5 py-1 font-semibold text-white">
+        <span className="border border-ink bg-ink px-2 py-1 font-extrabold text-paper-3">
           {SERVICE_LABELS[triage.service]}
         </span>
         {triage.majorFaultDetected && (
-          <span className="rounded-lg bg-purple-500/20 px-2.5 py-1 font-semibold text-purple-200 ring-1 ring-purple-500/40">
-            Major Fault Catch
+          <span className="border border-ink bg-accent-2 px-2 py-1 font-extrabold text-ink">
+            Major fault catch
           </span>
         )}
       </div>
 
-      <p className="mt-2 text-xs leading-relaxed text-slate-300">
-        {triage.reply}
-      </p>
+      <p className="mt-3 text-sm leading-relaxed text-ink-2">{triage.reply}</p>
 
       <div
-        className={`mt-3 rounded-xl border p-3 ${
-          stayInCar
-            ? 'border-amber-500/50 bg-amber-500/15 text-amber-100'
-            : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-100'
-        }`}
+        className={`mt-3 ${stayInCar ? 'ra-plate--amber' : 'ra-plate'}`}
+        role="status"
       >
-        <div className="text-xs font-bold uppercase tracking-wide">
-          {stayInCar ? 'STAY IN VEHICLE' : 'MOVE TO SAFE-SPOT'}
-        </div>
-        <p className="mt-1 text-xs leading-relaxed opacity-95">
-          {safety.adviceText}
-        </p>
-        <div className="mt-2 flex items-center justify-between text-[11px] opacity-85">
-          <span>{safety.nearestSafeSpot.name}</span>
-          <span className="font-mono font-semibold">
-            {safety.distanceMeters}m away
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="text-lg font-extrabold leading-tight">
+            {stayInCar ? 'Stay in vehicle' : 'Move to Safe-Spot'}
+          </div>
+          <span className="num text-xs font-extrabold">
+            {safety.distanceMeters} m away
           </span>
+        </div>
+        <p className="mt-2 text-xs leading-relaxed">{safety.adviceText}</p>
+        <div
+          className={`mt-2 border-t pt-2 text-xs font-medium ${
+            stayInCar ? 'border-ink/30' : 'border-ink-rule text-paper-2'
+          }`}
+        >
+          {safety.nearestSafeSpot.name}
         </div>
       </div>
 
-      <div className="mt-3 rounded-xl border border-slate-800 bg-slate-950/90 p-3">
-        <div className="space-y-1.5 text-xs text-slate-300">
-          <div className="flex justify-between">
-            <span>Service Fee</span>
-            <span className="tabular-nums">{formatPkr(quote.serviceFee)}</span>
-          </div>
-          <div className="flex justify-between">
-            <span>Callout Fee</span>
-            <span className="tabular-nums">{formatPkr(quote.calloutFee)}</span>
-          </div>
-          <div className="flex justify-between">
-            <span>Night / Safety Escort</span>
-            <span className="tabular-nums">{formatPkr(quote.safetyFee)}</span>
-          </div>
+      <table className="mt-4 w-full border-collapse text-xs">
+        <caption className="visually-hidden">Locked PKR quote breakdown</caption>
+        <tbody>
+          <tr className="border-b border-rule">
+            <th scope="row" className="py-2 text-left font-medium text-ink-2">
+              Service fee
+            </th>
+            <td className="num py-2 text-right font-medium text-ink">
+              {formatPkr(quote.serviceFee)}
+            </td>
+          </tr>
+          <tr className="border-b border-rule">
+            <th scope="row" className="py-2 text-left font-medium text-ink-2">
+              Callout fee
+            </th>
+            <td className="num py-2 text-right font-medium text-ink">
+              {formatPkr(quote.calloutFee)}
+            </td>
+          </tr>
+          <tr className="border-b border-rule">
+            <th scope="row" className="py-2 text-left font-medium text-ink-2">
+              Night safety escort
+            </th>
+            <td className="num py-2 text-right font-medium text-ink">
+              {formatPkr(quote.safetyFee)}
+            </td>
+          </tr>
           {quote.extraKmFee > 0 && (
-            <div className="flex justify-between text-amber-300">
-              <span>Extra Distance (&gt;3km)</span>
-              <span className="tabular-nums">
+            <tr className="border-b border-rule">
+              <th scope="row" className="py-2 text-left font-medium text-ink">
+                Extra distance (over 3 km)
+              </th>
+              <td className="num py-2 text-right font-extrabold text-ink">
                 {formatPkr(quote.extraKmFee)}
-              </span>
-            </div>
+              </td>
+            </tr>
           )}
-          <div className="flex justify-between border-t border-slate-800 pt-2 text-sm font-bold text-white">
-            <span>Locked Customer Total</span>
-            <span className="tabular-nums text-amber-400">
+          <tr className="border-t-2 border-ink">
+            <th
+              scope="row"
+              className="pt-3 text-left text-sm font-extrabold text-ink"
+            >
+              Locked customer total
+            </th>
+            <td className="num pt-3 text-right text-xl font-extrabold text-accent">
               {formatPkr(quote.totalPkr)}
-            </span>
-          </div>
-          <div className="flex justify-between text-[11px] text-slate-400">
-            <span>Partner Payout: {formatPkr(quote.shopPayoutPkr)}</span>
-            <span>Platform Fee: {formatPkr(quote.platformFeePkr)}</span>
-          </div>
-        </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div className="mt-2 flex items-center justify-between text-xs text-muted">
+        <span className="num">
+          Partner payout: {formatPkr(quote.shopPayoutPkr)}
+        </span>
+        <span className="num">
+          Platform fee: {formatPkr(quote.platformFeePkr)}
+        </span>
       </div>
 
       {state === 'TRIAGED' && (
         <button
           type="button"
           disabled={loading}
+          aria-disabled={loading}
+          aria-busy={loading}
           onClick={onDispatch}
-          className="mt-3 w-full rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+          className="ra-btn ra-btn--primary mt-4 w-full text-xs"
         >
-          {loading ? 'Finding Verified 2+ Staff Shop...' : 'Dispatch Verified Partner'}
+          {loading ? 'Dispatching…' : 'Dispatch Verified Partner'}
         </button>
       )}
     </section>

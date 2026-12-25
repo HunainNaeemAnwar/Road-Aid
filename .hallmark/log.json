@@ -1,0 +1,14 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "theme": "wayfind",
+  "axes": "light/mono/cool",
+  "nav": "ink header bar with Reset demo",
+  "signature": "Wayfind departure-board dispatch plate with amber 4-digit OTP and fixed PKR ledger",
+  "waived": [],
+  "prompt": "Karachi roadside emergency rescue dispatch tool with fixed pricing, safety guidance, and live partner verification",
+  "date": "2026-12-25"
+ }
+]
